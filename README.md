@@ -58,6 +58,29 @@ See `guidelines/manifest.json` for structured metadata including source URLs, ca
 - Boilerplate website chrome stripped (navigation, sidebar widgets, "Did you find this useful?" prompts)
 - Multi-part pages from the same source URL retained as separate files when they contain distinct sequential content
 
+## Suggested Uses
+
+### MCP Server — Baked-In Knowledge Source
+
+Package this repository as an [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server to give AI assistants direct access to official Home Front Command guidelines. An MCP server built on this corpus can serve as a trusted knowledge source for any LLM-based agent, chatbot, or copilot that needs to answer questions about emergency preparedness, shelter procedures, and alert protocols in Israel — without requiring a full RAG pipeline.
+
+### Civilian Preparedness App
+
+Combine this dataset with the [Miklat MCP integration](https://github.com/danielrosehill/Miklat-MCP) — which provides real-time Red Alert data — and device geolocation to build a civilian preparedness application. Such an app could:
+
+- Provide **nearest shelter location** based on the user's GPS coordinates
+- Deliver **real-time alert notifications** via the Mikla MCP feed
+- Surface **context-aware security advice** drawn from these guidelines (e.g., what to do during a rocket attack, how to reach a protected space, hazardous materials response)
+- Offer **personalized guidance** based on the user's region, threat type, and available shelter infrastructure
+
+### RAG Pipeline / Vector Database Ingestion
+
+The primary intended use — ingest the Markdown files and manifest into a vector database (Pinecone, Weaviate, Qdrant, pgvector, etc.) to power retrieval-augmented generation for emergency preparedness Q&A systems.
+
+### Static Reference for AI Agents
+
+Use as a grounding corpus for AI agents that need authoritative, structured emergency guidance without live API dependencies — useful for offline-capable or edge-deployed applications.
+
 ## Disclaimer
 
 This content is extracted from the official Home Front Command website for **informational and AI ingestion purposes only**. It may not reflect the most current guidelines. **Always consult [oref.org.il](https://www.oref.org.il) for the latest official information.**
